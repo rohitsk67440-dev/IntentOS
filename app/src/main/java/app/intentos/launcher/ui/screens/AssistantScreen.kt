@@ -75,6 +75,7 @@ private data class ChatMessage(
 fun AssistantScreen(
     apps: List<AppInfo>,
     onLaunchApp: (AppInfo) -> Unit,
+    onOpenLiveVoice: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val messages = remember {
@@ -183,11 +184,35 @@ fun AssistantScreen(
                         color = TextPrimary
                     )
                     Text(
-                        text = "Placeholder Preview • Offline Rules",
+                        text = "v0.2 • Offline Demo",
                         style = MaterialTheme.typography.labelMedium,
                         color = NeonOrchid
                     )
                 }
+            }
+
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DeepPlum)
+                    .border(1.dp, VioletPrimary, RoundedCornerShape(18.dp))
+                    .clickable(onClick = onOpenLiveVoice)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Mic,
+                    contentDescription = "Live Voice",
+                    tint = NeonOrchid,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Live Voice",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextPrimary,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
 

@@ -98,6 +98,7 @@ private fun IntentOSLauncherApp(
     val scope = rememberCoroutineScope()
 
     var currentTab by remember { mutableStateOf(LauncherTab.HOME) }
+    var showLiveVoice by remember { mutableStateOf(false) }
     var apps by remember { mutableStateOf<List<AppInfo>>(emptyList()) }
     var isLoadingApps by remember { mutableStateOf(true) }
     var isDefaultLauncher by remember { mutableStateOf(false) }
@@ -120,6 +121,7 @@ private fun IntentOSLauncherApp(
 
     LaunchedEffect(returnHomeSignal) {
         if (returnHomeSignal > 0) {
+            showLiveVoice = false
             currentTab = LauncherTab.HOME
         }
     }
@@ -134,7 +136,7 @@ private fun IntentOSLauncherApp(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    BackHandler(enabled = true) {
+    BackHandler(enabled = !showLiveVoice) {
         if (currentTab != LauncherTab.HOME) {
             currentTab = LauncherTab.HOME
         }
@@ -147,6 +149,15 @@ private fun IntentOSLauncherApp(
                 "Unable to open ${app.label}",
                 Toast.LENGTH_SHORT
             ).show()
+        }
+    }
+
+    fun handleOpenDeviceSettings() {
+        runCatching {
+            val intent = Intent(android.provider.Settings.ACTION_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
         }
     }
 
@@ -205,7 +216,8 @@ private fun IntentOSLauncherApp(
                         apps = apps,
                         onLaunchApp = ::handleLaunchApp,
                         onOpenDrawer = { currentTab = LauncherTab.APPS },
-                        onOpenAssistant = { currentTab = LauncherTab.ASSISTANT }
+                        onOpenAssistant = { currentTab = LauncherTab.ASSISTANT },
+                        onOpenLiveVoice = { showLiveVoice = true }
                     )
                     LauncherTab.APPS -> AppDrawerScreen(
                         apps = apps,
@@ -214,7 +226,8 @@ private fun IntentOSLauncherApp(
                     )
                     LauncherTab.ASSISTANT -> AssistantScreen(
                         apps = apps,
-                        onLaunchApp = ::handleLaunchApp
+                        onLaunchApp = ::handleLaunchApp,
+                        onOpenLiveVoice = { showLiveVoice = true }
                     )
                     LauncherTab.SETTINGS -> SettingsScreen(
                         isDefaultLauncher = isDefaultLauncher,
@@ -224,6 +237,15 @@ private fun IntentOSLauncherApp(
                     )
                 }
             }
+        }
+
+        if (showLiveVoice) {
+            app.intentos.launcher.ui.screens.LiveVoiceAssistantScreen(
+                apps = apps,
+                onLaunchApp = ::handleLaunchApp,
+                onOpenDeviceSettings = ::handleOpenDeviceSettings,
+                onClose = { showLiveVoice = false }
+            )
         }
     }
 }

@@ -24,7 +24,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,6 +69,7 @@ fun HomeScreen(
     onLaunchApp: (AppInfo) -> Unit,
     onOpenDrawer: () -> Unit,
     onOpenAssistant: () -> Unit,
+    onOpenLiveVoice: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var now by remember { mutableStateOf(LocalDateTime.now()) }
@@ -102,13 +106,14 @@ fun HomeScreen(
         else LocalIntentSearch.search(apps, searchQuery).take(6)
     }
 
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp),
-        contentPadding = PaddingValues(top = 28.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp),
+            contentPadding = PaddingValues(top = 28.dp, bottom = 96.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
         item {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -328,6 +333,26 @@ fun HomeScreen(
                     }
                 }
             }
+        }
+        }
+
+        FloatingActionButton(
+            onClick = onOpenLiveVoice,
+            containerColor = DeepPlum,
+            contentColor = NeonOrchid,
+            shape = CircleShape,
+            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 8.dp),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(20.dp)
+                .size(62.dp)
+                .border(1.5.dp, NeonOrchid.copy(alpha = 0.75f), CircleShape)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Mic,
+                contentDescription = "Open Live Voice Assistant",
+                modifier = Modifier.size(28.dp)
+            )
         }
     }
 }
