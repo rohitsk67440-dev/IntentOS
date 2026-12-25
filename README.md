@@ -21,7 +21,7 @@
 3. Tap **Build IntentOS Android APK** in the workflows list.
 4. Tap **Run workflow** → **Run workflow** (green button) and wait 2–4 minutes for it to finish.
 5. Once it shows a green checkmark, tap the completed workflow run and scroll down to **Artifacts**.
-6. Tap **IntentOS-v0.1.0-debug-apk** to download the `.zip` file.
+6. Tap **IntentOS-v0.1-debug-apk** to download the `.zip` file.
 7. Open your phone's **Files** app, extract the `.zip` file, and tap `app-debug.apk` to install it (allow "Install unknown apps" for your browser/Files app if Android asks).
 
 ---
